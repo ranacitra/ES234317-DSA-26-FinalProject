@@ -1,5 +1,6 @@
 package maze;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public final class Maze {
@@ -49,6 +50,22 @@ public final class Maze {
     /** Legal destinations one move from an open cell. */
     public List<Cell> neighbours(Cell p) {
         // TODO A: choose a fixed direction order, filter via open(), and document it.
-        return List.of();
+       if (!open(p)) {
+            return List.of();
+        }
+        int[][] dirs = {
+            {-1, 0}, // Up
+            {0, 1},  // Right
+            {1, 0},  // Down
+            {0, -1}  // Left
+        };
+        List<Cell> result = new ArrayList<>();
+        for (int[] d : dirs) {
+            Cell next = p.offset(d[0], d[1]);
+            if (open(next)) {
+                result.add(next);
+            }
+        }
+        return result;
     }
-}
+}   
