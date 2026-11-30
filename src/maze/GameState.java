@@ -27,6 +27,16 @@ public final class GameState {
     /** Return true only when the move is applied. */
     public boolean move(int dr, int dc) {
         // TODO B: allow one legal orthogonal step before victory. Count it once.
+        if (won()){
+        return false;
+        }                       // sudah menang → tolak
+        Cell target = player.offset(dr, dc);
+        if (!maze.neighbours(player).contains(target)){
+             return false;
+         } // dinding, batas, diagonal
+        player = target;
+        moves++;
+        
         return false;
     }
 
