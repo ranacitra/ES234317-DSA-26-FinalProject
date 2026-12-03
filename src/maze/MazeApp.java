@@ -118,7 +118,7 @@ public final class MazeApp extends JPanel {
                     Sfx.win();
                     draw("Dimsum keju didapat dalam " + game.moves() + " langkah!");
                 } else {
-                    draw(moved ? "Gas terus, dimsumnya menunggu!" : "Aduh, ada semak!");
+                    draw(moved ? "Gas terus, dimsumnya menunggu!" : "Aduh, es teh! Kan mau cut sugar :(");
                 }
             }
         };
