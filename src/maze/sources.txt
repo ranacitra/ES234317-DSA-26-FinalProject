@@ -1,0 +1,8 @@
+src/maze/BfsFinder.java
+src/maze/Cell.java
+src/maze/GameState.java
+src/maze/Maze.java
+src/maze/MazeApp.java
+src/maze/PathFinder.java
+src/maze/Sound.java
+test/maze/Checks.java
