@@ -24,23 +24,20 @@ public final class GameState {
         moves = 0;
     }
 
-    /** Return true only when the move is applied. */
+    /**
+     * TODO B: apply one legal orthogonal step while play is active and count it once.
+     * Walls, boundaries, diagonals and any move after victory leave the state unchanged.
+     * Return true only when the move is applied.
+     */
     public boolean move(int dr, int dc) {
-        // TODO B: allow one legal orthogonal step before victory. Count it once.
-        if (won()){
-            return false;
-        }                       // sudah menang → tolak
+        if (won()) return false;                                   // play is over
         Cell target = player.offset(dr, dc);
-        if (!maze.neighbours(player).contains(target)){
-             return false;
-         } // dinding, batas, diagonal
+        if (!maze.neighbours(player).contains(target)) return false; // wall, boundary or diagonal
         player = target;
         moves++;
-        
         return true;
     }
 
+    /** Shortest route from the current position to the exit. Never changes position or count. */
     public List<Cell> route() { return finder.path(maze, player, maze.exit()); }
-    
 }
-

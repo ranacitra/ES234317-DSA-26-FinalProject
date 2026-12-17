@@ -4,6 +4,24 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class Maze {
+    /**
+     * TODO A decision: the fixed direction order is clockwise from north: Up, Right, Down, Left.
+     * Each entry is an offset (dr, dc) stored as a Cell. BFS discovers neighbours in this order,
+     * so when two routes are equally short the hint prefers the earlier direction in this list.
+     */
+    public static final List<Cell> CLOCKWISE = List.of(
+            new Cell(-1, 0),   // up
+            new Cell(0, 1),    // right
+            new Cell(1, 0),    // down
+            new Cell(0, -1));  // left
+
+    /** Alternative order used only to demonstrate the tie-break (spec step 10). */
+    public static final List<Cell> DOWN_FIRST = List.of(
+            new Cell(1, 0),    // down
+            new Cell(0, 1),    // right
+            new Cell(-1, 0),   // up
+            new Cell(0, -1));  // left
+
     private final List<String> rows;
     private final Cell start;
     private final Cell exit;
@@ -47,24 +65,21 @@ public final class Maze {
                 && rows.get(p.row()).charAt(p.col()) != '#';
     }
 
-    /** Legal destinations one move from an open cell. */
+    /** Legal destinations one move from an open cell, in the fixed order Up, Right, Down, Left. */
     public List<Cell> neighbours(Cell p) {
-        // TODO A: choose a fixed direction order, filter via open(), and document it.
-       if (!open(p)) {
-            return List.of();
-        }
-        int[][] dirs = {
-            {-1, 0}, // Up
-            {0, 1},  // Right
-            {1, 0},  // Down
-            {0, -1}  // Left
-        };
-        List<Cell> result = new ArrayList<>();
-        for (int[] d : dirs) {
-            Cell next = p.offset(d[0], d[1]);
-            if (open(next)) {
-                result.add(next);
-            }
+        return neighbours(p, CLOCKWISE);
+    }
+
+    /**
+     * Legal destinations one orthogonal move from p, in the given direction order.
+     * A blocked or out-of-bounds origin has no neighbours. Each candidate is kept only if open().
+     */
+    public List<Cell> neighbours(Cell p, List<Cell> order) {
+        if (!open(p)) return List.of();
+        List<Cell> result = new ArrayList<>(4);
+        for (Cell d : order) {
+            Cell next = p.offset(d.row(), d.col());
+            if (open(next)) result.add(next);
         }
         return result;
     }
